@@ -12,7 +12,12 @@ agent CLIs.
 pi-roam plugin install npm:pi-roam-extension-updates
 ```
 
-Or straight from GitHub: `pi-roam plugin install git:github.com/eiei114/pi-roam-extension-updates`.
+If that says `npm isn't available to this Pi`, as the Mac app's Pi Roam does (its Node comes without npm), install from
+GitHub instead:
+
+```sh
+pi-roam plugin install git:github.com/eiei114/pi-roam-extension-updates
+```
 
 It needs Pi Roam 1.12.0 or a newer 1.x. It is used and tested on macOS.
 

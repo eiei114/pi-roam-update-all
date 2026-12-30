@@ -1,0 +1,55 @@
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to publish (defaults to selected ref)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish-${{ inputs.ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          persist-credentials: false
+
+      # Before setup-node: with its registry set, a read of the registry can look like a 404.
+      - name: Skip already published version
+        id: published
+        run: |
+          name=$(node -p "encodeURIComponent(require('./package.json').name)")
+          version=$(node -p "require('./package.json').version")
+          status=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name}/${version}")
+          case "$status" in
+            200) echo "skip=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "skip=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "npm answered ${status}" >&2; exit 1 ;;
+          esac
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          check-latest: true
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      - run: npm install -g npm@latest
+      - run: npm ci --ignore-scripts
+      - run: npm run ci
+
+      - name: Publish to npm
+        if: steps.published.outputs.skip != 'true'
+        run: npm publish --access public

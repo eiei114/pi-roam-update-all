@@ -1,0 +1,144 @@
+/* The built-in foot's look (Pi Roam 1.10's coding.module.css and rail.module.css), its hashed classes out of reach. The
+ * `--rail-*` lengths come from the sidebar or the drawer around it. */
+.foot {
+	--semantic-color-background-fill-ghost-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
+	--semantic-color-background-fill-ghost-active: var(--semantic-color-background-fill-ghost-neutral-active);
+	--foot-inset: calc(
+		var(--rail-inset) -
+		(var(--semantic-dimension-size-small) - var(--semantic-dimension-size-icon)) /
+		2
+	);
+	--foot-start: calc(var(--foot-inset) + var(--rail-row-start));
+
+	flex: none;
+	justify-content: flex-end;
+	padding-block: var(--semantic-dimension-space-padding-medium) 0;
+	padding-inline: calc(var(--foot-inset) + var(--rail-row-end));
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.sidebar,
+.compact {
+	padding-block-start: var(--semantic-dimension-space-padding-x-large);
+	padding-inline-start: var(--foot-start);
+}
+
+.compact {
+	padding-inline-end: var(--foot-start);
+}
+
+.drawer {
+	flex-wrap: wrap;
+	padding-inline-end: calc(var(--rail-inset) + var(--semantic-dimension-space-gap-small));
+}
+
+.mark,
+.collapse {
+	inline-size: var(--semantic-dimension-size-small);
+	block-size: var(--semantic-dimension-size-small);
+}
+
+.mark {
+	display: grid;
+	place-items: center;
+	flex: none;
+	color: var(--semantic-color-icon-primary);
+}
+
+.mark > svg {
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.collapse {
+	margin: 0;
+}
+
+.sidebar .collapse {
+	margin-inline-start: calc(var(--semantic-dimension-space-gap-medium) - var(--semantic-dimension-space-gap-small));
+	margin-inline-end: auto;
+}
+
+.compact .mark {
+	margin-block-start: calc(var(--semantic-dimension-space-gap-medium) - var(--semantic-dimension-space-gap-small));
+}
+
+.drawer .mark {
+	margin-inline-end: auto;
+}
+
+.collapse[aria-expanded="false"]:not(:active) {
+	background: var(--semantic-color-background-fill-ghost-neutral);
+}
+
+@media (hover: hover) {
+	.collapse[aria-expanded="false"]:hover:not(:active) {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.foot > [data-icon-button]::before {
+	inline-size: var(--semantic-dimension-size-small);
+	block-size: var(--semantic-dimension-size-small);
+}
+
+.foot > [data-icon-button][aria-pressed="true"]::before {
+	border: var(--semantic-dimension-border-width-default) solid var(--toggle-edge, transparent);
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+@media (prefers-contrast: more) {
+	.foot > [aria-pressed="true"] {
+		--toggle-edge: var(--semantic-color-border-primary);
+	}
+}
+
+@media (forced-colors: active) {
+	.foot > [aria-pressed="true"] {
+		--toggle-edge: Highlight;
+	}
+}
+
+@media (width < 48rem) {
+	.foot > [data-icon-button] {
+		block-size: var(--semantic-dimension-size-medium);
+		inline-size: var(--semantic-dimension-size-medium);
+	}
+}
+
+.glyph {
+	position: relative;
+	display: inline-flex;
+}
+
+.dot {
+	position: absolute;
+	inset-block-start: var(--semantic-dimension-border-width-small);
+	inset-inline-end: var(--semantic-dimension-border-width-small);
+	inline-size: var(--semantic-dimension-space-padding-small);
+	block-size: var(--semantic-dimension-space-padding-small);
+	border-radius: var(--semantic-dimension-radius-full);
+	background: var(--semantic-color-icon-information);
+	box-shadow: 0 0 0 var(--semantic-dimension-border-width-medium) var(--semantic-color-background-canvas);
+	pointer-events: none;
+}
+
+.updateDot {
+	background: orange;
+}
+
+.spin {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		rotate: 360deg;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation: none;
+	}
+}

@@ -1,0 +1,36 @@
+name: Manual Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: Confirm the package version on main is approved for release
+        required: true
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    name: Create release for new version
+    if: github.ref == 'refs/heads/main' && inputs.confirm_release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check for unreleased version
+        id: check
+        run: node scripts/check-release-version.mjs
+
+      - name: Create tag and release, and publish it
+        if: steps.check.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          gh workflow run publish.yml --ref "$TAG" -f ref="$TAG"

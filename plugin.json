@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "eiei114.extupdates",
+	"version": "0.2.0",
+	"title": "Extension Updates",
+	"description": "Adds an update button to Pi Roam's sidebar for Pi extensions, Pi Roam plugins and agent CLIs (Claude Code, Codex, fx, DSH, Antigravity); a press installs them all.",
+	"requires": ["pi.coding", "pi.control", "pi.things"]
+}

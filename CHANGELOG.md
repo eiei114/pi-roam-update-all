@@ -1,3 +1,11 @@
+## [0.3.0]
+
+### Changed
+
+- Renamed from `pi-roam-extension-updates` (Extension Updates) to `pi-roam-update-all` (Update All), as it updates agent
+  CLIs and plugins too. Its plugin name is now `eiei114.updateall`, before `eiei114.extupdates`. Remove the old one before
+  installing this one.
+
 ## [0.2.0]
 
 The first public version.

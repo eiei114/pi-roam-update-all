@@ -78,7 +78,7 @@ export class Updater {
 				try {
 					each.updates = await each.source.check();
 				} catch (error) {
-					console.warn(`extension updates: the check of ${each.source.name} failed: ${textOf(error)}`);
+					console.warn(`update all: the check of ${each.source.name} failed: ${textOf(error)}`);
 				}
 			}),
 		);

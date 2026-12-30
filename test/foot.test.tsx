@@ -24,7 +24,7 @@ async function open(as: "owner" | "editor", pi: FakePi): Promise<{ page: Compone
 	return { page, pressed };
 }
 
-const button = () => document.querySelector<HTMLButtonElement>("[data-extension-updates]");
+const button = () => document.querySelector<HTMLButtonElement>("[data-update-all]");
 const updateCalls = (page: ComponentPage) =>
 	page.calls.log.filter((call) => call.contract === PiExtensions.name && call.method === "update").length;
 

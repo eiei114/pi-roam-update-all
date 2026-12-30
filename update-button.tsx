@@ -65,14 +65,14 @@ export function UpdateButton({ side }: { readonly side: Side }) {
 
 	if (updating) {
 		return (
-			<FootButton aria-busy="true" data-extension-updates="updating" disabled label={t("updating")} side={side}>
+			<FootButton aria-busy="true" data-update-all="updating" disabled label={t("updating")} side={side}>
 				<RefreshIcon className={css.spin} />
 			</FootButton>
 		);
 	}
 	if (names.length === 0) {
 		return done ? (
-			<FootButton data-extension-updates="done" label={t("updated")} onClick={() => setDone(false)} side={side}>
+			<FootButton data-update-all="done" label={t("updated")} onClick={() => setDone(false)} side={side}>
 				<CheckIcon />
 			</FootButton>
 		) : null;
@@ -80,7 +80,7 @@ export function UpdateButton({ side }: { readonly side: Side }) {
 	const error = action.error ?? refused ?? snapshot?.error ?? undefined;
 	return (
 		<FootButton
-			data-extension-updates={error === undefined ? "available" : "failed"}
+			data-update-all={error === undefined ? "available" : "failed"}
 			label={error === undefined ? t("update", names.length, names.join(", ")) : t("failed", error)}
 			onClick={() => void update()}
 			semantic={error === undefined ? "neutral" : "negative"}

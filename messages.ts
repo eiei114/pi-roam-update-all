@@ -1,7 +1,7 @@
-import { extensionUpdates } from "./plugin.ts";
+import { updateAll } from "./plugin.ts";
 
 // The first seven are the built-in foot's own words, which it does not export.
-export const messages = extensionUpdates.messages({
+export const messages = updateAll.messages({
 	en: {
 		home: "Home",
 		settings: "Settings",

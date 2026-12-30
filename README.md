@@ -4,11 +4,15 @@ A [Pi Roam](https://pi.dev/roam) plugin that adds an update button to the icon r
 shows only while something has an update, and a press installs everything: Pi's extensions, Pi Roam's plugins and your
 agent CLIs.
 
+<img src="https://raw.githubusercontent.com/eiei114/pi-roam-extension-updates/main/docs/button.png" width="500" alt="The button with an orange dot in Pi Roam's sidebar; its tooltip names four updates, such as Claude Code 2.1.352 → 2.1.358">
+
 ## Install
 
 ```sh
-pi-roam plugin install git:github.com/eiei114/pi-roam-extension-updates
+pi-roam plugin install npm:pi-roam-extension-updates
 ```
+
+Or straight from GitHub: `pi-roam plugin install git:github.com/eiei114/pi-roam-extension-updates`.
 
 It needs Pi Roam 1.12.0 or a newer 1.x. It is used and tested on macOS.
 
